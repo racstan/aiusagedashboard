@@ -145,7 +145,8 @@ export function App() {
         <button type="button" className="btn" onClick={usage.refresh} disabled={usage.refreshing}><Icon name="refresh" size={16} /><span className="hide-phone">Refresh</span></button>
         <SponsorMenu />
         <a className={`btn ${loc.page === "settings" ? "on" : ""}`} href={formatHash("settings", loc.filters, loc.detail)} aria-label="Settings"><Icon name="settings" size={16} /><span className="hide-phone">Settings</span></a>
-        <Seg label="Theme" value={theme} options={THEMES} onChange={(t) => { setTheme(t); applyTheme(t); }} />
+        {/* On phones the theme lives in Settings only: the top bar has no room for it. */}
+        <div className="theme-seg"><Seg label="Theme" value={theme} options={THEMES} onChange={(t) => { setTheme(t); applyTheme(t); }} /></div>
       </header>
       <div className="shell">
         <nav className="sidebar" aria-label="Pages">

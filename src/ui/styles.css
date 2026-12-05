@@ -263,6 +263,7 @@ code { font-family: var(--mono); font-size: var(--t-s); }
   .status .when { display: none; }
   .topbar { gap: var(--s2); padding: 0 var(--s3); }
   .brand span { display: none; }
+  .topbar .theme-seg { display: none; }
   .seg button { padding: 0 var(--s2); }
   .filter-row > .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .page-title { font-size: var(--t-l); }
