@@ -28,3 +28,11 @@ npm run typecheck && npm test && npm run build
 ## Pull requests
 
 Keep each pull request to one change, and say what changed and how you tested it.
+
+## Releasing (maintainer)
+
+1. Bump `version` in `package.json` (and `package-lock.json` with `npm install`), and add the CHANGELOG entry.
+2. Commit and push to `main`, and wait for CI.
+3. `gh release create vX.Y.Z --generate-notes` (the tag must match the version).
+
+Publishing the release runs `.github/workflows/release.yml`. It publishes the npm package `aiusagewebdashboard` through npm Trusted Publishing, then pushes `rachitasthana/aiusagedashboard:X.Y.Z` and `:latest` to Docker Hub for Intel/AMD and ARM. A version that is already published is skipped, so the workflow can be re-run from the Actions tab.
