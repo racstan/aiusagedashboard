@@ -49,6 +49,8 @@ Mount the usage folder of each agent you use, read-only, under `/home/node`. The
 - GitHub Copilot CLI: `.copilot`
 - Amp: `.local/share/amp`
 
+To turn off ccusage's telemetry in the container, add `-e CCUSAGE_TELEMETRY_DISABLED=1`.
+
 Anything else after the image name replaces the default arguments, so keep `--host 0.0.0.0 --no-open`:
 - `docker run --rm -p 127.0.0.1:4848:4848 rachitasthana/aiusagedashboard --host 0.0.0.0 --no-open --demo` shows sample data;
 - `docker run --rm -v "$HOME/.claude:/home/node/.claude:ro" rachitasthana/aiusagedashboard summary` prints the terminal summary.
