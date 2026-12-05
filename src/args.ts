@@ -7,13 +7,14 @@ export interface CliOptions {
   /** YYYY-MM-DD */
   since: string | undefined;
   json: boolean;
+  demo: boolean;
   error: string | undefined;
 }
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function parseArgs(argv: string[]): CliOptions {
-  const o: CliOptions = { command: "dashboard", port: undefined, open: true, offline: false, since: undefined, json: false, error: undefined };
+  const o: CliOptions = { command: "dashboard", port: undefined, open: true, offline: false, since: undefined, json: false, demo: false, error: undefined };
   const args = [...argv];
   let sawCommand = false;
   while (args.length > 0) {
@@ -26,6 +27,7 @@ export function parseArgs(argv: string[]): CliOptions {
       case "--no-open": o.open = false; break;
       case "--offline": o.offline = true; break;
       case "--json": o.json = true; break;
+      case "--demo": o.demo = true; break;
       case "--port": {
         const v = value();
         const n = Number(v);
@@ -63,6 +65,7 @@ Flags:
   --offline           Use ccusage's cached pricing instead of fetching it
   --since YYYY-MM-DD  Only read usage from this day on
   --json              (summary) Print the normalised data as JSON
+  --demo              Show made-up sample data (for screenshots and trying it out)
   -h, --help          Show this help
   -v, --version       Show the version
 `;

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { HELP, parseArgs } from "./args.js";
+import { createDemoRunner } from "./data/demo.js";
 import { createCcusageRunner } from "./data/runner.js";
 import { createStore } from "./data/store.js";
 import { createApp, listen } from "./server.js";
@@ -38,7 +39,7 @@ async function main(): Promise<number> {
   if (o.command === "help") { console.log(HELP); return 0; }
   if (o.command === "version") { console.log(version()); return 0; }
 
-  const store = createStore({ runner: createCcusageRunner(), ...(o.offline ? { offline: true } : {}), ...(o.since ? { since: o.since } : {}) });
+  const store = createStore({ runner: o.demo ? createDemoRunner() : createCcusageRunner(), ...(o.offline ? { offline: true } : {}), ...(o.since ? { since: o.since } : {}) });
 
   if (o.command === "summary") {
     const r = await store.refresh();
@@ -53,7 +54,7 @@ async function main(): Promise<number> {
   const port = await listen(server, o.port ?? 4848);
   const url = `http://127.0.0.1:${port}`;
   console.log(`aiusagedashboard is running at ${url}  (Ctrl+C to stop)`);
-  console.log("Reading your usage logs with ccusage; the first load takes a few seconds.");
+  console.log(o.demo ? "Showing made-up sample data (--demo); ccusage is not run." : "Reading your usage logs with ccusage; the first load takes a few seconds.");
   void store.refresh();
   store.startBackground();
   if (o.open) openBrowser(url);

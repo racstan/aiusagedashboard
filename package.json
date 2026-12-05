@@ -43,7 +43,8 @@
     "typecheck": "tsc --noEmit",
     "start": "node dist/cli.js",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",
-    "dev:ui": "node scripts/build-ui.mjs --watch"
+    "dev:ui": "node scripts/build-ui.mjs --watch",
+    "media": "node scripts/screenshots.mjs"
   },
   "keywords": [
     "ai",
