@@ -38,7 +38,10 @@ No usage logs yet, or want to look around first? `npx aiusagewebdashboard --demo
 ### With Docker
 
 ```sh
-docker run --rm -p 127.0.0.1:4848:4848   -v "$HOME/.claude:/home/node/.claude:ro"   -v "$HOME/.codex:/home/node/.codex:ro"   rachitasthana/aiusagedashboard
+docker run --rm -p 127.0.0.1:4848:4848 \
+  -v "$HOME/.claude:/home/node/.claude:ro" \
+  -v "$HOME/.codex:/home/node/.codex:ro" \
+  rachitasthana/aiusagedashboard
 ```
 
 Then open http://localhost:4848. On Windows PowerShell, use `$env:USERPROFILE` in place of `$HOME`, and `` ` `` in place of `\` at the line ends.
