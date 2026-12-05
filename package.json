@@ -1,0 +1,69 @@
+{
+  "name": "aiusagedashboard",
+  "version": "0.1.0",
+  "description": "A colourful web dashboard and terminal summary of your AI coding agent usage and cost, built on ccusage.",
+  "author": "Rachit Asthana",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/racstan/aiusagedashboard.git"
+  },
+  "homepage": "https://github.com/racstan/aiusagedashboard#readme",
+  "bugs": {
+    "url": "https://github.com/racstan/aiusagedashboard/issues"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/racstan"
+    },
+    {
+      "type": "buymeacoffee",
+      "url": "https://buymeacoffee.com/rachitasthana"
+    }
+  ],
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "bin": {
+    "aiusagedashboard": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/build-ui.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "dev:ui": "node scripts/build-ui.mjs --watch"
+  },
+  "keywords": [
+    "ai",
+    "usage",
+    "cost",
+    "dashboard",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "ccusage"
+  ],
+  "dependencies": {
+    "ccusage": "20.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.0.5"
+  }
+}
