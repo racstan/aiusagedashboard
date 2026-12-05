@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
-    <img src="docs/logo.svg" alt="aiusagedashboard logo: a terminal window beside a rising cost chart" width="160">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/racstan/aiusagedashboard/main/docs/logo-dark.svg">
+    <img src="https://raw.githubusercontent.com/racstan/aiusagedashboard/main/docs/logo.svg" alt="aiusagedashboard logo: a terminal window beside a rising cost chart" width="160">
   </picture>
 </p>
 
@@ -11,7 +11,7 @@ A colourful web dashboard and terminal summary of what your AI coding agents cos
 
 **Free for personal use.** Using it in a business, or selling, hosting or building a product on it, needs a license from the author, which may come with a fee that we agree on together: [ask for one](https://github.com/racstan/aiusagedashboard/issues/new?template=commercial_license.yml).
 
-![A tour of the dashboard: cost over time, detailed usage, sessions and the dark theme](docs/media/tour.gif)
+![A tour of the dashboard: cost over time, detailed usage, sessions and the dark theme](https://raw.githubusercontent.com/racstan/aiusagedashboard/main/docs/media/tour.gif)
 
 *All screenshots here show made-up sample data (`--demo`), not real usage.*
 
@@ -71,14 +71,14 @@ Anything else after the image name replaces the default arguments, so keep `--ho
 
 | | |
 | --- | --- |
-| ![Overview, light theme](docs/media/overview-light.png) | ![Overview, dark theme](docs/media/overview-dark.png) |
-| ![Detailed usage](docs/media/detailed.png) | ![Sessions sorted by cost](docs/media/sessions.png) |
-| ![Cost share by model](docs/media/models.png) | ![Settings](docs/media/settings.png) |
+| ![Overview, light theme](https://raw.githubusercontent.com/racstan/aiusagedashboard/main/docs/media/overview-light.png) | ![Overview, dark theme](https://raw.githubusercontent.com/racstan/aiusagedashboard/main/docs/media/overview-dark.png) |
+| ![Detailed usage](https://raw.githubusercontent.com/racstan/aiusagedashboard/main/docs/media/detailed.png) | ![Sessions sorted by cost](https://raw.githubusercontent.com/racstan/aiusagedashboard/main/docs/media/sessions.png) |
+| ![Cost share by model](https://raw.githubusercontent.com/racstan/aiusagedashboard/main/docs/media/models.png) | ![Settings](https://raw.githubusercontent.com/racstan/aiusagedashboard/main/docs/media/settings.png) |
 
 <p align="center">
-  <img src="docs/media/phone.png" alt="The Overview on a phone" width="260">
+  <img src="https://raw.githubusercontent.com/racstan/aiusagedashboard/main/docs/media/phone.png" alt="The Overview on a phone" width="260">
   &nbsp;&nbsp;
-  <img src="docs/media/summary.png" alt="aiusagedashboard summary in a terminal" width="560">
+  <img src="https://raw.githubusercontent.com/racstan/aiusagedashboard/main/docs/media/summary.png" alt="aiusagedashboard summary in a terminal" width="560">
 </p>
 
 ## Flags
