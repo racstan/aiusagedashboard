@@ -4,7 +4,7 @@ All notable changes to aiusagedashboard.
 
 ## 0.1.0 · First release
 
-- **A local web dashboard of what your AI coding agents cost.** `npx aiusagedashboard` starts it on `127.0.0.1:4848` (the next free port if that one is busy) and opens your browser. It covers every agent ccusage detects: Claude Code, Codex, Gemini CLI, OpenCode, Antigravity and others.
+- **A local web dashboard of what your AI coding agents cost.** `npx aiusagewebdashboard` starts it on `127.0.0.1:4848` (the next free port if that one is busy) and opens your browser. It covers every agent ccusage detects: Claude Code, Codex, Gemini CLI, OpenCode, Antigravity and others.
 - **Pages:**
   - **Overview:** cost, tokens, sessions and cache-read share, each compared with the previous period; cost over time by day, week or month, stacked by agent or model; top models and projects.
   - **Detailed usage:** cost and tokens hour by hour for 1 day (from 00:00 yesterday, the default), Today, 5 hours, 12 hours, This week, This month or a custom span, with the cost of the period at the foot of the table.

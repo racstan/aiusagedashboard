@@ -13,7 +13,7 @@ Please don't report security problems in public issues. Everything else (bugs, s
 
 ## Supported versions
 
-Fixes go into the latest release. Update with `npm install -g aiusagedashboard@latest`, or use `npx aiusagedashboard@latest`.
+Fixes go into the latest release. Update with `npm install -g aiusagewebdashboard@latest`, or use `npx aiusagewebdashboard@latest`.
 
 ## What aiusagedashboard does with your data
 

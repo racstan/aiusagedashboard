@@ -1,5 +1,5 @@
 {
-  "name": "aiusagedashboard",
+  "name": "aiusagewebdashboard",
   "version": "0.1.0",
   "description": "A colourful web dashboard and terminal summary of your AI coding agent usage and cost, built on ccusage.",
   "author": "Rachit Asthana",
@@ -24,6 +24,7 @@
   "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "bin": {
+    "aiusagewebdashboard": "dist/cli.js",
     "aiusagedashboard": "dist/cli.js"
   },
   "files": [

@@ -2,7 +2,7 @@
 # Build: docker buildx build --build-arg VERSION=0.1.0 -t rachitasthana/aiusagedashboard:0.1.0 .
 FROM node:22-bookworm-slim
 ARG VERSION=latest
-RUN npm install -g aiusagedashboard@${VERSION} && npm cache clean --force
+RUN npm install -g aiusagewebdashboard@${VERSION} && npm cache clean --force
 LABEL org.opencontainers.image.title="aiusagedashboard" \
       org.opencontainers.image.description="A colourful local dashboard of what your AI coding agents cost, from ccusage." \
       org.opencontainers.image.source="https://github.com/racstan/aiusagedashboard" \

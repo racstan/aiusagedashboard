@@ -18,20 +18,22 @@ A colourful web dashboard and terminal summary of what your AI coding agents cos
 ## Quick start
 
 ```sh
-npx aiusagedashboard
+npx aiusagewebdashboard
 ```
 
 Starts the dashboard on http://127.0.0.1:4848 (the next port is tried when it is busy) and opens your browser. The first load takes a few seconds while your usage logs are read.
 
 ```sh
-npx aiusagedashboard summary
+npx aiusagewebdashboard summary
 ```
 
 Prints coloured tables in the terminal. Add `--json` for the raw data; `NO_COLOR` is respected.
 
-Install it once with `npm install -g aiusagedashboard`, then run `aiusagedashboard` or `aiusagedashboard summary` from any folder.
+Install it once with `npm install -g aiusagewebdashboard`, then run `aiusagedashboard` (or `aiusagewebdashboard`) and `aiusagedashboard summary` from any folder.
 
-No usage logs yet, or want to look around first? `npx aiusagedashboard --demo` shows made-up sample data.
+The npm package is called `aiusagewebdashboard` because npm keeps `aiusagedashboard` for being too close to another package's name.
+
+No usage logs yet, or want to look around first? `npx aiusagewebdashboard --demo` shows made-up sample data.
 
 ### With Docker
 
