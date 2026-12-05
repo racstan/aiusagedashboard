@@ -51,7 +51,7 @@ async function main(): Promise<number> {
   }
 
   const server = createApp({ store, uiDir: join(here, "ui") });
-  const port = await listen(server, o.port ?? 4848);
+  const port = await listen(server, o.port ?? 4848, 20, o.host);
   const url = `http://127.0.0.1:${port}`;
   console.log(`aiusagedashboard is running at ${url}  (Ctrl+C to stop)`);
   console.log(o.demo ? "Showing made-up sample data (--demo); ccusage is not run." : "Reading your usage logs with ccusage; the first load takes a few seconds.");

@@ -21,7 +21,7 @@ aiusagedashboard runs on your own computer. It uploads nothing and has no teleme
 
 - **Where the data comes from.** It runs [ccusage](https://github.com/ccusage/ccusage), a pinned dependency, which reads the usage logs your coding agents already keep on this computer (for Claude Code, `~/.claude/projects/`). aiusagedashboard keeps the results in memory only and writes no files.
 - **Network calls made by ccusage.** ccusage fetches current model prices from the internet unless you pass `--offline`, and it has its own anonymous usage telemetry, which you can turn off with `npx ccusage telemetry disable`.
-- **The dashboard is local only.** It listens on `127.0.0.1` and rejects requests with any other `Host` header, so it can't be reached from other computers or through DNS rebinding. The one action that changes anything, a refresh, only works from a localhost page.
+- **The dashboard is local only.** It listens on `127.0.0.1` (the Docker image listens on every address inside its container, so publish the port on `127.0.0.1`) and rejects requests with any other `Host` header, so it can't be reached from other computers or through DNS rebinding. The one action that changes anything, a refresh, only works from a localhost page.
 - **Settings stay in your browser.** Theme, animations and other choices are kept in the browser's local storage.
 - **`--demo`** shows made-up sample data and doesn't read your logs at all.
 

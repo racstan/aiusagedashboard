@@ -33,6 +33,26 @@ Install it once with `npm install -g aiusagedashboard`, then run `aiusagedashboa
 
 No usage logs yet, or want to look around first? `npx aiusagedashboard --demo` shows made-up sample data.
 
+### With Docker
+
+```sh
+docker run --rm -p 127.0.0.1:4848:4848   -v "$HOME/.claude:/home/node/.claude:ro"   -v "$HOME/.codex:/home/node/.codex:ro"   rachitasthana/aiusagedashboard
+```
+
+Then open http://localhost:4848. On Windows PowerShell, use `$env:USERPROFILE` in place of `$HOME`, and `` ` `` in place of `\` at the line ends.
+
+Mount the usage folder of each agent you use, read-only, under `/home/node`. The common ones are:
+- Claude Code: `.claude`
+- Codex: `.codex`
+- Gemini CLI: `.gemini`
+- Qwen Code: `.qwen`
+- GitHub Copilot CLI: `.copilot`
+- Amp: `.local/share/amp`
+
+Anything else after the image name replaces the default arguments, so keep `--host 0.0.0.0 --no-open`:
+- `docker run --rm -p 127.0.0.1:4848:4848 rachitasthana/aiusagedashboard --host 0.0.0.0 --no-open --demo` shows sample data;
+- `docker run --rm -v "$HOME/.claude:/home/node/.claude:ro" rachitasthana/aiusagedashboard summary` prints the terminal summary.
+
 ## What you get
 
 - **Overview**: cost, tokens, sessions and cache reads for the period, cost over time by day, week or month (stacked by agent or model), and, if you turn it on in Settings, your Claude 5-hour limit window.
@@ -60,6 +80,7 @@ No usage logs yet, or want to look around first? `npx aiusagedashboard --demo` s
 | --- | --- |
 | `--port <n>` | Dashboard port (default 4848) |
 | `--no-open` | Do not open the browser |
+| `--host <address>` | Address to listen on (default 127.0.0.1; `0.0.0.0` inside Docker). The page still only answers to localhost |
 | `--offline` | Use cached pricing instead of fetching it |
 | `--since YYYY-MM-DD` | Only read usage from this day on |
 | `--json` | (summary) Print the data as JSON |
@@ -68,7 +89,7 @@ No usage logs yet, or want to look around first? `npx aiusagedashboard --demo` s
 
 ## Privacy
 
-aiusagedashboard runs on your computer. The server listens on 127.0.0.1 only and rejects requests for any other host name. It reads the local data ccusage reads from your agents' usage logs, and aiusagedashboard itself uploads nothing. Settings (theme, animations) are saved in your browser only.
+aiusagedashboard runs on your computer. The server listens on 127.0.0.1 only (unless you pass `--host`, as the Docker image does inside its container) and rejects requests for any other host name. It reads the local data ccusage reads from your agents' usage logs, and aiusagedashboard itself uploads nothing. Settings (theme, animations) are saved in your browser only.
 
 ## Where the data comes from
 

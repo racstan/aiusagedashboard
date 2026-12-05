@@ -1,4 +1,4 @@
-// The local server: static dashboard files, GET /api/usage, POST /api/refresh. Listens on 127.0.0.1 only.
+// The local server: static dashboard files, GET /api/usage, POST /api/refresh. Listens on 127.0.0.1 unless told otherwise, and always checks the Host header.
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
@@ -93,8 +93,8 @@ async function handle(req: IncomingMessage, res: ServerResponse, opts: AppOption
   }
 }
 
-/** Listens on 127.0.0.1, trying the next ports while one is busy. Resolves with the port used. */
-export function listen(server: Server, port: number, tries = 20): Promise<number> {
+/** Listens on host (127.0.0.1 by default), trying the next ports while one is busy. Resolves with the port used. */
+export function listen(server: Server, port: number, tries = 20, host = "127.0.0.1"): Promise<number> {
   return new Promise((resolve, reject) => {
     const attempt = (p: number, left: number) => {
       const onError = (e: NodeJS.ErrnoException) => {
@@ -108,7 +108,7 @@ export function listen(server: Server, port: number, tries = 20): Promise<number
       };
       server.once("error", onError);
       server.once("listening", onListening);
-      server.listen(p, "127.0.0.1");
+      server.listen(p, host);
     };
     attempt(port, tries);
   });

@@ -13,7 +13,8 @@ All notable changes to aiusagedashboard.
   - **Settings:** theme, animations (off by default) and the optional Claude 5-hour limit window card.
 - **Filters on every page** for date range, agents, models and text. They live in the address, so links keep them.
 - **Terminal summary:** `aiusagedashboard summary` prints cost and tokens for today, this week, this month and all time, by agent and top models. `--json` prints the data.
-- **Flags:** `--port`, `--no-open`, `--offline` (ccusage's cached prices), `--since YYYY-MM-DD`, `--demo` (made-up sample data).
+- **Docker image:** `rachitasthana/aiusagedashboard` on Docker Hub; mount your agents' usage folders read-only.
+- **Flags:** `--port`, `--no-open`, `--host` (for Docker), `--offline` (ccusage's cached prices), `--since YYYY-MM-DD`, `--demo` (made-up sample data).
 - **Looks:** a vibrant light theme and a near-black dark theme, both in violet, pink, orange and teal.
 - **Local and private:** listens on `127.0.0.1` only, rejects other host names, writes no files and has no telemetry of its own.
 - **License:** PolyForm Noncommercial 1.0.0, free for personal and other noncommercial use; use in or for a business needs a commercial license from the author.

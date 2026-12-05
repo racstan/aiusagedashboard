@@ -14,6 +14,12 @@ describe("parseArgs", () => {
     expect(parseArgs(["--help"]).command).toBe("help");
     expect(parseArgs(["summary", "-v"]).command).toBe("version");
   });
+  it("listens on 127.0.0.1 unless --host is given", () => {
+    expect(parseArgs([]).host).toBe("127.0.0.1");
+    expect(parseArgs(["--host", "0.0.0.0"]).host).toBe("0.0.0.0");
+    expect(parseArgs(["--host"]).error).toMatch(/--host/);
+    expect(parseArgs(["--host", "--no-open"]).error).toMatch(/--host/);
+  });
   it("reports bad input", () => {
     expect(parseArgs(["--port", "abc"]).error).toMatch(/--port/);
     expect(parseArgs(["--since", "yesterday"]).error).toMatch(/--since/);
