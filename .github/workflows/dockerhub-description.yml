@@ -22,5 +22,5 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: rachitasthana/aiusagedashboard
-          short-description: "Colourful local dashboard of what your AI coding agents cost: Claude Code, Codex, Gemini CLI and more."
+          short-description: "Local dashboard of what your AI coding agents cost: Claude Code, Codex, Gemini CLI and more."  # Docker Hub allows 100 characters
           readme-filepath: ./docs/dockerhub.md
