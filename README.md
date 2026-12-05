@@ -35,7 +35,7 @@ No usage logs yet, or want to look around first? `npx aiusagedashboard --demo` s
 
 ## What you get
 
-- **Overview**: cost, tokens, sessions and cache reads for the period, cost over time by day, week or month (stacked by agent or model), and your Claude 5-hour limit window.
+- **Overview**: cost, tokens, sessions and cache reads for the period, cost over time by day, week or month (stacked by agent or model), and, if you turn it on in Settings, your Claude 5-hour limit window.
 - **Detailed usage**: cost and tokens per hour for 1 day, today, 5 or 12 hours, this week, this month or a custom span, with the cost of the period at the bottom. Hours come from Claude Code only.
 - **Sessions**: every session, sortable, with CSV export and the cost of the period in a sticky footer.
 - **Agents, Models and Projects**: cost share and a table for each.
