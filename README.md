@@ -7,35 +7,54 @@
 
 # aiusagedashboard
 
-A colourful web dashboard and terminal summary of what your AI coding agents cost you: Claude Code, Codex, Gemini CLI, Antigravity and about twenty others. Everything runs locally; nothing is uploaded.
+A colourful web dashboard and terminal summary of what your AI coding agents cost you: Claude Code, Codex, Gemini CLI, Antigravity and about twenty others.
 
 **Free for personal use.** Using it in a business, or selling, hosting or building a product on it, needs a license from the author, which may come with a fee that we agree on together: [ask for one](https://github.com/racstan/aiusagedashboard/issues/new?template=commercial_license.yml).
 
-![Screenshots go here](docs/screenshot.png)
+![A tour of the dashboard: cost over time, detailed usage, sessions and the dark theme](docs/media/tour.gif)
 
-## Use it
+*All screenshots here show made-up sample data (`--demo`), not real usage.*
+
+## Quick start
 
 ```sh
 npx aiusagedashboard
 ```
 
-This starts the dashboard on http://127.0.0.1:4848 (the next port is tried when it is busy) and opens your browser. The first load takes a few seconds while your usage logs are read.
+Starts the dashboard on http://127.0.0.1:4848 (the next port is tried when it is busy) and opens your browser. The first load takes a few seconds while your usage logs are read.
 
 ```sh
 npx aiusagedashboard summary
 ```
 
-Prints coloured tables in the terminal: today, this week, this month and all time, then cost by agent and your top five models. Add `--json` for the raw data. `NO_COLOR` is respected.
+Prints coloured tables in the terminal. Add `--json` for the raw data; `NO_COLOR` is respected.
 
-### Or install it once
+Install it once with `npm install -g aiusagedashboard`, then run `aiusagedashboard` or `aiusagedashboard summary` from any folder.
 
-```sh
-npm install -g aiusagedashboard
-```
+No usage logs yet, or want to look around first? `npx aiusagedashboard --demo` shows made-up sample data.
 
-Then run `aiusagedashboard` (dashboard) or `aiusagedashboard summary` (terminal) from any folder. Update with `npm install -g aiusagedashboard@latest`.
+## What you get
 
-### Flags
+- **Overview**: cost, tokens, sessions and cache reads for the period, cost over time by day, week or month (stacked by agent or model), and your Claude 5-hour limit window.
+- **Detailed usage**: cost and tokens per hour for 1 day, today, 5 or 12 hours, this week, this month or a custom span, with the cost of the period at the bottom. Hours come from Claude Code only.
+- **Sessions**: every session, sortable, with CSV export and the cost of the period in a sticky footer.
+- **Agents, Models and Projects**: cost share and a table for each.
+- **Filters** on every page by date, agent, model and text; they live in the address, so links keep them.
+- **Light and dark themes**, a phone layout, and a terminal summary.
+
+| | |
+| --- | --- |
+| ![Overview, light theme](docs/media/overview-light.png) | ![Overview, dark theme](docs/media/overview-dark.png) |
+| ![Detailed usage](docs/media/detailed.png) | ![Sessions sorted by cost](docs/media/sessions.png) |
+| ![Cost share by model](docs/media/models.png) | ![Settings](docs/media/settings.png) |
+
+<p align="center">
+  <img src="docs/media/phone.png" alt="The Overview on a phone" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/media/summary.png" alt="aiusagedashboard summary in a terminal" width="560">
+</p>
+
+## Flags
 
 | Flag | What it does |
 | --- | --- |
@@ -44,17 +63,16 @@ Then run `aiusagedashboard` (dashboard) or `aiusagedashboard summary` (terminal)
 | `--offline` | Use cached pricing instead of fetching it |
 | `--since YYYY-MM-DD` | Only read usage from this day on |
 | `--json` | (summary) Print the data as JSON |
+| `--demo` | Show made-up sample data (for screenshots and trying it out) |
 | `-h`, `--help` / `-v`, `--version` | Help and version |
 
-### Pages
+## Privacy
 
-Overview (cost, tokens, sessions, cache reads, cost over time, your Claude 5-hour limit window), Detailed usage, Sessions (sortable, CSV export, cost of the period in a sticky footer), Agents, Models and Projects. Detailed usage shows cost and tokens per hour for 1 day (since yesterday 00:00), Today, 5 or 12 hours, this week, this month or a custom time span, with the cost of the period at the bottom of the table. Hours come from Claude Code only; other agents are added from their daily totals when the window covers whole days. A filter bar on every page narrows by date, agent, model and text; the filters live in the address, so links keep them. Light and dark themes are both colourful; pick System, Light or Dark in the top bar.
-
-The server listens on 127.0.0.1 only and rejects requests for any other host name.
+aiusagedashboard runs on your computer. The server listens on 127.0.0.1 only and rejects requests for any other host name. It reads the local data ccusage reads from your agents' usage logs, and aiusagedashboard itself uploads nothing. Settings (theme, animations) are saved in your browser only.
 
 ## Where the data comes from
 
-aiusagedashboard reads your local usage logs through [ccusage](https://github.com/ccusage/ccusage), which it runs as a pinned dependency. ccusage stays under its own MIT license; it is not covered by the license below. ccusage has its own anonymous telemetry; turn it off with `npx ccusage telemetry disable`.
+aiusagedashboard reads your local usage logs through [ccusage](https://github.com/ccusage/ccusage), which it runs as a pinned dependency. ccusage stays under its own MIT license; it is not covered by the license below. ccusage has its own anonymous telemetry; turn it off with `npx ccusage telemetry disable`. With `--demo`, ccusage is not run at all.
 
 ## Develop
 
@@ -66,7 +84,7 @@ npm run build
 node dist/cli.js --no-open
 ```
 
-`npm run dev:ui` rebuilds the dashboard on change.
+`npm run dev:ui` rebuilds the dashboard on change, and `npm run media` regenerates the images in `docs/media` (needs Edge or Chrome, and ffmpeg for the GIF). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Support
 
