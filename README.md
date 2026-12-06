@@ -34,12 +34,12 @@ Install it once with `npm install -g aiusagewebdashboard`, then run `aiusagedash
 ### With Python
 
 ```sh
-uvx aiusagedashboard
+uvx aiusagewebdashboard
 ```
 
-or `pipx install aiusagedashboard`. The Python package brings its own Node.js, so you do not need Node installed. It gives the same two commands, `aiusagedashboard` and `aiusagewebdashboard`.
+or `pipx install aiusagewebdashboard`. The Python package brings its own Node.js, so you do not need Node installed. It gives the same two commands, `aiusagedashboard` and `aiusagewebdashboard`.
 
-The npm package is called `aiusagewebdashboard` because npm keeps `aiusagedashboard` for being too close to another package's name.
+The npm and PyPI packages are called `aiusagewebdashboard` because both registries keep `aiusagedashboard` for being too close to another package's name.
 
 No usage logs yet, or want to look around first? `npx aiusagewebdashboard --demo` shows made-up sample data.
 

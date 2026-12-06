@@ -2,7 +2,7 @@
 
 aiusagedashboard is written in TypeScript. This package carries the same built dashboard that is on
 npm (in app/) and runs it with the Node that the nodejs-wheel-binaries package installs, so nobody
-needs Node installed for `uvx aiusagedashboard` or `pip install aiusagedashboard` to work. Every
+needs Node installed for `uvx aiusagewebdashboard` or `pip install aiusagewebdashboard` to work. Every
 argument is passed through: `aiusagedashboard summary`, `--demo`, `--port` and the rest work as with npm.
 """
 
@@ -36,7 +36,7 @@ def command(argv: Sequence[str], node: Optional[str] = None) -> List[str]:
 
 def main() -> None:
     if not CLI.exists():
-        sys.exit(f"aiusagedashboard: this package is missing the dashboard itself ({CLI}). Reinstall aiusagedashboard.")
+        sys.exit(f"aiusagedashboard: this package is missing the dashboard itself ({CLI}). Reinstall aiusagewebdashboard.")
     args = command(sys.argv[1:])
     if os.name != "nt":
         # Replace this process, so signals and the terminal go straight to Node.
