@@ -1,5 +1,6 @@
-# Publishing a GitHub release (tag vX.Y.Z) publishes that version to npm and Docker Hub.
+# Publishing a GitHub release (tag vX.Y.Z) publishes that version to npm, PyPI and Docker Hub.
 # npm: Trusted Publishing (no token; npm trusts this workflow file and adds provenance).
+# PyPI: Trusted Publishing (no token; pypi.org trusts this workflow file for the project aiusagedashboard).
 # Docker Hub: variable DOCKERHUB_USERNAME and secret DOCKERHUB_TOKEN (Read & Write).
 # Either step is skipped when that version is already published, so a re-run is safe.
 name: Release
@@ -69,6 +70,55 @@ jobs:
       - name: Publish to npm (runs typecheck, tests and build first)
         if: steps.published.outputs.skip != 'true'
         run: npm publish --access public
+
+  pypi:
+    name: PyPI
+    needs: npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # PyPI Trusted Publishing
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Already on PyPI?
+        id: published
+        env:
+          VERSION: ${{ needs.npm.outputs.version }}
+        run: |
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/aiusagedashboard/$VERSION/json")" = "200" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "aiusagedashboard $VERSION is already on PyPI: skipping PyPI."
+          fi
+      - if: steps.published.outputs.skip != 'true'
+        run: npm ci
+      - name: Build the Python package
+        if: steps.published.outputs.skip != 'true'
+        run: |
+          npm run build:python
+          python -m pip install --quiet build==1.3.0
+          python -m build python
+          py=$(python -c "import runpy; print(runpy.run_path('python/src/aiusagedashboard/_version.py')['__version__'])")
+          echo "Built aiusagedashboard $py for PyPI."
+      - name: Publish to PyPI
+        id: publish
+        if: steps.published.outputs.skip != 'true'
+        continue-on-error: true # a missing PyPI publisher must not fail the release; the warning below says what to do
+        uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          packages-dir: python/dist/
+      - name: PyPI was skipped
+        if: steps.publish.outcome == 'failure'
+        run: |
+          echo "::warning::Publishing to PyPI failed. If this is the first release, add a pending publisher on pypi.org (project aiusagedashboard, owner racstan, repository aiusagedashboard, workflow release.yml) and re-run this workflow."
 
   docker:
     name: Docker Hub

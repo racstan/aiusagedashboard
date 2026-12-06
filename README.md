@@ -31,6 +31,14 @@ Prints coloured tables in the terminal. Add `--json` for the raw data; `NO_COLOR
 
 Install it once with `npm install -g aiusagewebdashboard`, then run `aiusagedashboard` (or `aiusagewebdashboard`) and `aiusagedashboard summary` from any folder.
 
+### With Python
+
+```sh
+uvx aiusagedashboard
+```
+
+or `pipx install aiusagedashboard`. The Python package brings its own Node.js, so you do not need Node installed. It gives the same two commands, `aiusagedashboard` and `aiusagewebdashboard`.
+
 The npm package is called `aiusagewebdashboard` because npm keeps `aiusagedashboard` for being too close to another package's name.
 
 No usage logs yet, or want to look around first? `npx aiusagewebdashboard --demo` shows made-up sample data.
