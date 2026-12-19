@@ -1,7 +1,8 @@
-# Publishing a GitHub release (tag vX.Y.Z) publishes that version to npm, PyPI and Docker Hub.
+# Publishing a GitHub release (tag vX.Y.Z) publishes that version to npm, PyPI and the Docker image (ghcr.io, and
+# Docker Hub).
 # npm: Trusted Publishing (no token; npm trusts this workflow file and adds provenance).
 # PyPI: Trusted Publishing (no token; pypi.org trusts this workflow file for the project aiusagewebdashboard).
-# Docker Hub: variable DOCKERHUB_USERNAME and secret DOCKERHUB_TOKEN (Read & Write).
+# ghcr.io: the workflow's own GITHUB_TOKEN. Docker Hub: secret DOCKERHUB_TOKEN (Read & Write); skipped without it.
 # Either step is skipped when that version is already published, so a re-run is safe.
 name: Release
 
@@ -24,6 +25,7 @@ concurrency:
 env:
   PACKAGE: aiusagewebdashboard
   IMAGE: rachitasthana/aiusagedashboard
+  GHCR_IMAGE: ghcr.io/racstan/aiusagedashboard
 
 jobs:
   npm:
@@ -121,24 +123,48 @@ jobs:
           echo "::warning::Publishing to PyPI failed. If this is the first release, add a pending publisher on pypi.org (project aiusagewebdashboard, owner racstan, repository aiusagedashboard, workflow release.yml) and re-run this workflow."
 
   docker:
-    name: Docker Hub
+    name: Docker image
     needs: npm
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write # ghcr.io
     env:
       VERSION: ${{ needs.npm.outputs.version }}
+      HUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.release.tag_name || inputs.tag }}
-      - name: Already on Docker Hub?
-        id: published
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - if: env.HUB_TOKEN != ''
+        uses: docker/login-action@v4
+        with:
+          username: rachitasthana
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      # Built once: a version already on ghcr.io is copied to Docker Hub as it is; one on both is skipped.
+      - name: Check where the image is already published
+        id: exists
         run: |
-          if docker manifest inspect "$IMAGE:$VERSION" >/dev/null 2>&1; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "$IMAGE:$VERSION is already on Docker Hub: skipping the image."
+          if docker manifest inspect "$GHCR_IMAGE:$VERSION" >/dev/null 2>&1; then
+            echo "$GHCR_IMAGE:$VERSION is already published."
+            echo "ghcr=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -z "$HUB_TOKEN" ]; then
+            echo "::warning::No DOCKERHUB_TOKEN secret, so the image is not published to Docker Hub."
+            echo "hub=skip" >> "$GITHUB_OUTPUT"
+          elif docker manifest inspect "docker.io/$IMAGE:$VERSION" >/dev/null 2>&1; then
+            echo "$IMAGE:$VERSION is already on Docker Hub."
+            echo "hub=skip" >> "$GITHUB_OUTPUT"
           fi
       - name: Wait until npm serves the package (the image installs it from npm)
-        if: steps.published.outputs.skip != 'true'
+        if: steps.exists.outputs.ghcr != 'true'
         run: |
           url="https://registry.npmjs.org/$PACKAGE/-/$PACKAGE-$VERSION.tgz"
           for _ in $(seq 1 60); do
@@ -147,17 +173,11 @@ jobs:
           done
           echo "::error::$url was not available after 10 minutes"
           exit 1
-      - if: steps.published.outputs.skip != 'true'
-        uses: docker/setup-qemu-action@v4
-      - if: steps.published.outputs.skip != 'true'
-        uses: docker/setup-buildx-action@v4
-      - if: steps.published.outputs.skip != 'true'
-        uses: docker/login-action@v4
-        with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - if: steps.exists.outputs.ghcr == 'true' && steps.exists.outputs.hub != 'skip'
+        name: Copy the published image to Docker Hub
+        run: docker buildx imagetools create -t "docker.io/$IMAGE:$VERSION" -t "docker.io/$IMAGE:latest" "$GHCR_IMAGE:$VERSION"
       - name: Build and push (Intel/AMD and ARM)
-        if: steps.published.outputs.skip != 'true'
+        if: steps.exists.outputs.ghcr != 'true'
         uses: docker/build-push-action@v7
         with:
           context: .
@@ -165,5 +185,7 @@ jobs:
           build-args: VERSION=${{ env.VERSION }}
           push: true
           tags: |
-            ${{ env.IMAGE }}:${{ env.VERSION }}
-            ${{ env.IMAGE }}:latest
+            ${{ env.GHCR_IMAGE }}:${{ env.VERSION }}
+            ${{ env.GHCR_IMAGE }}:latest
+            ${{ steps.exists.outputs.hub != 'skip' && format('docker.io/{0}:{1}', env.IMAGE, env.VERSION) || '' }}
+            ${{ steps.exists.outputs.hub != 'skip' && format('docker.io/{0}:latest', env.IMAGE) || '' }}
