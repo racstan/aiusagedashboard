@@ -45,6 +45,8 @@ No usage logs yet, or want to look around first? `npx aiusagewebdashboard --demo
 
 ### With Docker
 
+The image is `rachitasthana/aiusagedashboard` on Docker Hub, also `ghcr.io/racstan/aiusagedashboard` on the GitHub Container Registry (Intel/AMD and ARM).
+
 ```sh
 docker run --rm -p 127.0.0.1:4848:4848 \
   -v "$HOME/.claude:/home/node/.claude:ro" \
